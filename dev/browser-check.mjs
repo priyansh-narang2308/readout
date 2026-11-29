@@ -348,12 +348,17 @@ async function twoTabs(browser) {
   await a.keyboard.press('1')
   await b.keyboard.press('2')
   await Promise.all([a.locator('[data-lock]').click({ force: true }), b.locator('[data-lock]').click({ force: true })])
-  await a.waitForTimeout(800)
+  const endNotice = Date.now() + 3000
+  let notice = [0, 0]
+  while (Date.now() < endNotice) {
+    notice = await Promise.all([a, b].map((p) => p.getByText('moved on in another tab').count()))
+    if (notice.some((n) => n > 0)) break
+    await a.waitForTimeout(100)
+  }
   const after1 = await storedAttempt(a)
   const first = after1?.order?.[0]
   const answered = Object.keys(after1?.answers ?? {})
   check(after1?.index === 1 && answered.length === 1 && ['ship', 'control', 'collecting', 'distrust'].includes(after1.answers[first]), 'TT-2 two tabs lock the same card at once: exactly one answer is stored, index 1', `index ${after1?.index}, answers ${JSON.stringify(after1?.answers)}`)
-  const notice = await Promise.all([a, b].map((p) => p.getByText('moved on in another tab').count()))
   check(notice.some((n) => n > 0), 'TT-2 the losing tab says the challenge moved on in another tab', `notice in tabs: ${notice.join(', ')}`)
 
   // Finish cards 2–5 in tab A; then both tabs lock the sixth card at once.
