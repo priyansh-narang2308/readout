@@ -1,6 +1,6 @@
 # Readout — Would you ship it?
 
-Built for **Track 01 · Test Something Real ** and **Track 04 · Flagsmith Agent Skills** of the WeMakeDevs × Flagsmith hackathon.
+Built for **Track 01 · Test Something Real** and **Track 04 · Flagsmith Agent Skills** of the WeMakeDevs × Flagsmith hackathon.
 
 |                    |                                                                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
