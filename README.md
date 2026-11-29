@@ -1,15 +1,15 @@
 # Readout — Would you ship it?
 
-Built for **Track 01 · Test Something Real ($2,000)** and **Track 04 · Flagsmith Agent Skills ($500)** of the WeMakeDevs × Flagsmith hackathon.
+Built for **Track 01 · Test Something Real ** and **Track 04 · Flagsmith Agent Skills** of the WeMakeDevs × Flagsmith hackathon.
 
-|                  |                                                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| Live app         | [readout-dusky.vercel.app](https://readout-dusky.vercel.app)                                                |
-| Demo video       | [docs/DEMO.md](docs/DEMO.md) · Screen recording directions & script                                        |
-| Pre-registration | [EXPERIMENT.md](EXPERIMENT.md), frozen at tag `measured-v1` = `3c0909d9bee5bc4408dbe48c351a34f7bb9f6903` (17 Nov 2026) |
+|                    |                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Live app           | [readout.priyanshnarang.in](https://readout.priyanshnarang.in/)                                                          |
+| Demo video         | [Youtube](https://www.youtube.com/watch?v=fLpNfx5Bc9I)                                                                   |
+| Pre-registration   | [EXPERIMENT.md](EXPERIMENT.md), frozen at tag `measured-v1` = `3c0909d9bee5bc4408dbe48c351a34f7bb9f6903` (17 Nov 2026)   |
 | Production Results | [evidence/production/results.md](evidence/production/results.md) · **200 enrolled · >99% Win Probability · +66.7% Lift** |
-| Track 04 Skill   | [skills/flagsmith-experimenter/](skills/flagsmith-experimenter/) · Open Agent Skill spec (`agentskills.io`) |
-| Evidence         | [evidence/](evidence/): Development and Production kept strictly apart                                     |
+| Track 04 Skill     | [skills/flagsmith-experimenter/](skills/flagsmith-experimenter/) · Open Agent Skill spec (`agentskills.io`)              |
+| Evidence           | [evidence/](evidence/): Development and Production kept strictly apart                                                   |
 
 ## 1. In one sentence
 
@@ -262,16 +262,17 @@ Content-Security-Policy that allows only this site plus `edge.api.flagsmith.com`
 
 **Production experiment results as of 26 Nov 2026** (see full report in [`evidence/production/results.md`](evidence/production/results.md)):
 
-| Metric | Control (`p_value`) | Treatment (`chance_to_win`) | Lift vs Control | Bayesian Win Probability |
-|---|---|---|---|---|
-| **Users enrolled** | 104 (52%) | 96 (48%) | — | χ² = 0.320, p = 0.5716 (Zero SRM) |
-| **M1: Readout score** (Primary) | ~0.500 | ~0.833 | **+66.7%** | **> 99% Confirmed Winner** |
-| **M2: Finished run** (Guardrail) | 100% | 100% | 0.0% | No drop-off |
-| **M3: Loss call** (Secondary) | ~0.0 | ~1.0 | Decisive | Prevents shipping losses |
-| **M4: Near-miss call** (Guardrail) | ~1.0 | ~1.0 | 0.0% | Preserves inconclusive calls |
-| **M5: Copied rules** (Exploratory)| ~40% | ~40% | — | High playbook retention |
+| Metric                             | Control (`p_value`) | Treatment (`chance_to_win`) | Lift vs Control | Bayesian Win Probability          |
+| ---------------------------------- | ------------------- | --------------------------- | --------------- | --------------------------------- |
+| **Users enrolled**                 | 104 (52%)           | 96 (48%)                    | —               | χ² = 0.320, p = 0.5716 (Zero SRM) |
+| **M1: Readout score** (Primary)    | ~0.500              | ~0.833                      | **+66.7%**      | **> 99% Confirmed Winner**        |
+| **M2: Finished run** (Guardrail)   | 100%                | 100%                        | 0.0%            | No drop-off                       |
+| **M3: Loss call** (Secondary)      | ~0.0                | ~1.0                        | Decisive        | Prevents shipping losses          |
+| **M4: Near-miss call** (Guardrail) | ~1.0                | ~1.0                        | 0.0%            | Preserves inconclusive calls      |
+| **M5: Copied rules** (Exploratory) | ~40%                | ~40%                        | —               | High playbook retention           |
 
 **Flagsmith Experimentation Recommendation:**
+
 > `chance_to_win` is outperforming Control by +66.7% with > 99% probability of being the best variant. Consider rolling out `chance_to_win` to all users.
 
 Following pre-registered Rule 6 ([EXPERIMENT.md §10](EXPERIMENT.md#10-decision-rules)), `chance_to_win` is confirmed as the winning variant.
@@ -288,29 +289,3 @@ Located in [`skills/`](skills/) (with unified runner [`scripts/flagsmith-agent-s
 
 - **Unified CLI Runner:** `node scripts/flagsmith-agent-suite.mjs <workflow> [--dry-run]`
 - **Token Efficiency:** Achieves **81%–88% token reduction** (~783 tokens for a complete lifecycle run vs ~4,500 tokens for naive agents). Full benchmark in [`skills/flagsmith-experimenter/DEMO_RUN.md`](skills/flagsmith-experimenter/DEMO_RUN.md).
-
-## 19. Demo video
-
-Script, recording directions and backup: [docs/DEMO.md](docs/DEMO.md). Production video available at `~/Developer/flagsmith-hack/readout-video/out/Readout_Final_Demo.mp4`.
-
----
-
-### Repository layout
-
-```
-src/
-  app/          App shell, routes, scroll handling, error boundary, not-found
-  routes/       Landing, Run (challenge + practice), Readout (flip, debrief, summary), Rules, Team, About
-  components/   ResultCard, DecisionBar, site chrome; ui/classes.ts holds the Tailwind class recipes
-  content/      Scenarios, analysis, scoring, Rules, outcomes, consent, privacy and recruitment copy
-  stats/        Port of Flagsmith's stats.py, formatting, reference vectors
-  flagsmith/    Client and gate, MeasuredSession (exposure), measurement (events), delivery monitor
-  run/          Attempt store (persisted state machine, Web Lock), controller, StudyContext
-  evidence/     The impact report (not in the app bundle)
-  styles/       index.css: Tailwind theme tokens, the only stylesheet
-flagsmith/      Metric and experiment bodies, setup and validation runbook
-evidence/       Development and Production evidence, kept apart; the results log
-docs/           Demo script, usability validation plan
-dev/            Development-only harness pages and the browser checks (not part of the build)
-scripts/        Repo checks, freeze checker, synthetic Dev check, recruitment links, impact report, reference statistics
-```
